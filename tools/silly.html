@@ -41,7 +41,22 @@ function dumbLaggy(){const sk='#a9714b',d='M0 -104C50 -104 70 -70 66 -16C62 40 4
  s+=l('M-74 34C-74 74 -46 78 -26 72',6,'#2a2430')+dot(-22,71,9,'#2a2430');
  s+=`<text x="-60" y="-112" font-family="sans-serif" font-size="13" fill="#555">headset_FINAL2.jpg</text>`;
  return `<g filter="url(#grain)">${s}</g>`}
-const HEADS={florida:[dumbFlorida,300,176,1.12,3],floridarun:[dumbSide,312,170,1.16,-5],laggy:[dumbLaggy,299,134,1.16,-4]};
+function dumbCop(){const sk='#d8a98a',d='M-4 -100C40 -100 56 -70 54 -20C54 20 66 52 60 84C54 112 -26 112 -38 84C-52 40 -58 10 -58 -24C-60 -70 -44 -100 -4 -100Z';let s='';
+ s+=skull(sk,d)+soft(el(-58,2,11,20),dk(sk,.3),1,'b3');
+ // a chin from a much bigger man
+ s+=G(12,88,1,4,F(box(-58,-30,116,66),'#c98a68')+soft(el(-22,8,24,20),'#fff',.35)+soft(el(24,8,24,20),'#fff',.35)+soft('M-4 -8H4V32H-4Z',dk('#c98a68',.6),.9,'b3')+l('M-26 -16Q2 -24 34 -14',5,'#7a3a34'));
+ s+=G(10,18,1.15,-3,photoNose(sk));
+ // sunglasses, straight from the shop
+ s+=G(6,-20,1,3,F(box(-66,-24,134,46),'#fff')+P('M-58 -16H-4Q-4 18 -30 18Q-56 18 -58 -16Z','#2a2036')+P('M8 -16H62Q60 18 36 18Q8 18 8 -16Z','#2a2036')+l('M-4 -12Q2 -18 8 -12',4,'#c9a23a')+soft('M-48 -10L-34 -10L-44 8Z','#ff9ad8',.8,'b3')+soft('M20 -10L34 -10L24 8Z','#ff9ad8',.8,'b3')+`<text x="-20" y="20" font-family="sans-serif" font-size="9" fill="#888">9.99</text>`);
+ // party shop hat, several sizes too big, on its fake see-through background
+ s+=G(4,-92,1,-7,F(box(-106,-66,222,86),'url(#fake)')+P('M-78 -2C-112 -40 -70 -62 4 -62C78 -62 114 -40 82 -2Z','#26356e')+P('M-80 -4H84V14H-80Z','#141a38')+P('M-20 12C30 4 96 8 114 26C70 34 10 32 -20 12Z','#0f1226')+P('M4 -52L12 -36L30 -34L17 -22L21 -4L4 -13L-13 -4L-9 -22L-22 -34L-4 -36Z','#e3b93c')+`<text x="4" y="-18" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="10" fill="#5a3d08">COP</text>`);
+ return `<g filter="url(#grain)">${s}</g>`}
+function donut(){let s=F(el(0,0,97,97),'#c98a48')+clipTo(el(0,0,97,97),soft(el(0,0,97,97)+el(0,0,60,60),'#7a4518',.0)+`<circle r="92" fill="none" stroke="#7a4518" stroke-width="16" filter="url(#b9)"/>`);
+ s+=F('M0 -86C30 -90 50 -72 66 -56C88 -40 80 -10 84 8C86 34 62 44 54 62C36 84 12 76 -6 84C-34 88 -46 66 -62 52C-86 36 -78 8 -84 -10C-84 -40 -60 -50 -48 -68C-32 -86 -16 -80 0 -86Z','#f28ab8')+soft('M-60 -30Q-40 -70 6 -72',"#fff",.0);
+ s+=`<path d="M-58 -26Q-40 -62 8 -66" fill="none" stroke="#fff" stroke-width="11" opacity=".55" filter="url(#b3)"/>`;
+ for(let i=0;i<34;i++){const a=i*2.4,r=42+(i*17%34);s+=G(Math.cos(a)*r,Math.sin(a)*r,1,i*47,F(box(-7,-2.5,14,5),['#fff','#ffe14d','#3dc8ff','#5fd46a','#7a3fd1'][i%5]))}
+ s+=F(el(0,0,27,27),'#8a5220')+F(el(2,2,22,22),'#fff');return `<g filter="url(#grain)">${s}</g>`}
+const HEADS={cop:[dumbCop,288,108,1,2],copwheel:[donut,428,470,1,0],florida:[dumbFlorida,300,176,1.12,3],floridarun:[dumbSide,312,170,1.16,-5],laggy:[dumbLaggy,299,134,1.16,-4]};
 async function silly(k,old,entry,rest){ // old sheet with the head swapped for a new one underneath
  const [fn,x,y,sc,rot]=HEADS[k],SZ=520,im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${SZ}" height="${SZ}" viewBox="${x-SZ/2} ${y-SZ/2} ${SZ} ${SZ}"><defs>${SD}</defs>${G(x,y,sc,rot,fn())}</svg>`);await im.decode();
  const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),c=mk(SZ,SZ),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
