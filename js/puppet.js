@@ -2,7 +2,7 @@
 // the whole thing onto white paper with a rough edge.
 import {ATLAS} from './atlas.js';import {ATTACK,STATES,STAND,full} from './poses.js';
 export const IMG={};
-export const loadArt=(extra=[])=>Promise.all([...Object.keys(ATLAS),...extra].map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;ok()};i.onerror=()=>no(new Error('missing picture '+k));i.src=`art/${k}.png`})));
+export const loadArt=(extra=[])=>Promise.all([...Object.keys(ATLAS),...extra].map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;ok()};i.onerror=()=>no(new Error('missing picture '+k));i.src=globalThis.FILES?.[`art/${k}.png`]||`art/${k}.png`})));
 const RAD=Math.PI/180,Q=.8,CX=520,CY=830,CW=Math.round(1040*Q),CH=Math.round(1040*Q);
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
