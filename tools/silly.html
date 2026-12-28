@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf8><script src=draw.js></script><script>
+// Deliberately awful photo-collage heads for Florida Man and Laggy Guy. Invented faces, drawn here.
+const SD=DEFS+`<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .35  .9 .5 0 0 -.45"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter><filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="b9" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="fake" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><path d="M0 0H8V8H0ZM8 8H16V16H8Z" fill="#c9c9c9"/></pattern>`;
+const soft=(d,f,o=.6,b='b9')=>`<path d="${d}" fill="${f}" opacity="${o}" filter="url(#${b})"/>`;
+const clipTo=(d,c)=>{const id='s'+(++uid);return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${c}</g>`};
+const box=(x,y,w,h)=>`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
+// a "photo" eye, lids and all
+const photoEye=(x,y,r,iris,px,sk)=>soft(el(x,y,r*1.5,r*1.05),dk(sk,.5),.8,'b3')+clipTo(`M${x-r*1.25} ${y+2}Q${x} ${y-r*1.15} ${x+r*1.25} ${y}Q${x} ${y+r*1.05} ${x-r*1.25} ${y+2}Z`,F(box(x-r*2,y-r*2,r*4,r*4),'#f2ebe2')+soft(box(x-r*2,y-r*2,r*4,r*1.3),'#6a4436',.7,'b3')+dot(x+px,y,r*.62,iris)+dot(x+px,y,r*.62,'rgba(0,0,0,.25)')+dot(x+px,y,r*.46,iris)+dot(x+px,y,r*.27,'#0c0808')+dot(x+px-r*.2,y-r*.24,r*.12,'#fff')+l(`M${x-r} ${y+3}l7 2M${x+r} ${y+3}l-7 1`,1,'#d05a50'))+l(`M${x-r*1.25} ${y+2}Q${x} ${y-r*1.15} ${x+r*1.25} ${y}`,3,dk(sk,.75));
+const skull=(sk,d)=>F(d,sk)+clipTo(d,soft(d,mix(sk,'#ffffff',.35),.0)+soft('M-90 -120H-50Q-78 0 -40 110H-120Z',dk(sk,.65),.85)+soft('M92 -120H60Q84 0 44 110H120Z',dk(sk,.65),.85)+soft('M-60 60Q0 130 60 60V130H-60Z',dk(sk,.6),.8)+soft(el(-6,-62,46,22),'#ffffff',.42)+soft(el(-40,24,20,15),'#ffffff',.22)+soft(el(42,24,20,15),'#ffffff',.22));
+const photoNose=(sk)=>soft('M-9 -18Q-20 22 -24 32Q0 48 24 32Q18 18 9 -18Z',dk(sk,.4),.75,'b3')+soft(el(0,14,6,24),'#ffffff',.5,'b3')+soft(el(0,29,10,7),'#ffffff',.45,'b3')+soft(el(-10,37,6,3.4),'#240d0a',.95,'b3')+soft(el(10,37,6,3.4),'#240d0a',.95,'b3');
+const teeth=(x,y,w,h,n)=>{const d=`M${x} ${y}Q${x+w/2} ${y+h*.3} ${x+w} ${y}Q${x+w*.86} ${y+h} ${x+w/2} ${y+h}Q${x+w*.14} ${y+h} ${x} ${y}Z`;let t='';for(let i=0;i<n;i++){const q=w/n;t+=P(`M${x+i*q+1} ${y-6}H${x+i*q+q-1}V${y+h*.52+(i%3)*2}Q${x+i*q+q/2} ${y+h*.62+(i%3)*2} ${x+i*q+1} ${y+h*.52}Z`,i==2?'#e8c34a':'#f6f0dc',{w:2})}return l(d,11,'#b0544a')+clipTo(d,F(d,'#3a0d10')+t)+soft(`M${x+8} ${y+h+6}Q${x+w/2} ${y+h+14} ${x+w-8} ${y+h+6}`,'#fff',.3,'b3')};
+function dumbFlorida(){const sk='#d9704f',d='M0 -112C52 -112 72 -74 68 -18C64 44 38 92 0 92C-38 92 -64 44 -68 -18C-72 -74 -52 -112 0 -112Z';let s='';
+ // the "transparent" hair picture that was not transparent
+ s+=F('M-104 -142L98 -150L112 -46L74 -36L70 -78L-66 -74L-70 -20L-112 -28Z','url(#fake)');
+ s+=skull(sk,d)+soft(el(-74,-4,12,22),dk(sk,.3),1,'b3')+soft(el(74,-4,12,22),dk(sk,.3),1,'b3');
+ // goggle tan
+ s+=soft('M-60 -34H-6Q0 -22 6 -34H60V2Q34 22 6 2Q0 -8 -6 2Q-34 22 -60 2Z','#f6cdb2',.95,'b3');
+ let hair='';for(let i=0;i<46;i++){const x=-70+i*3.1,y=-84+Math.abs(i-23)*1.1;hair+=l(`M${x} ${y}Q${x*1.1} ${y-42} ${x*.86+(i%5)*3-6} ${y-50-(i*7%13)}`,5,['#f0d070','#d9b04a','#fbe9a0','#b88a34'][i%4])}
+ s+=soft('M-72 -40C-84 -130 -30 -140 0 -138C40 -140 82 -128 72 -44C60 -80 30 -90 0 -88C-30 -90 -60 -78 -72 -40Z','#c79a40',1,'b3')+hair;
+ s+=l('M-54 -44L-14 -38M14 -44L54 -54',7,'#c9a050');
+ s+=photoEye(-31,-18,15,'#4a90b8',5,sk);
+ // the other eye is from another picture, and bigger
+ s+=G(34,-20,1,7,F(box(-31,-25,62,50),'#f0b795')+photoEye(0,0,23,'#4f8a4a',-8,'#f0b795'));
+ s+=photoNose(sk);
+ s+=G(2,66,1,-6,F(box(-56,-20,112,50),'#c55a40')+teeth(-47,-10,94,34,8));
+ s+=F('M-68 40L-92 62L-74 96L-40 92L-52 70Z','#4f9a44')+l('M-80 66l4 -14M-72 84l3 -16M-62 90l2 -14',3,'#79c25a');
+ return `<g filter="url(#grain)">${s}</g>`}
+function dumbSide(){const sk='#d9704f';return `<g transform="scale(.62 1)">${dumbFlorida()}</g>`+`<g filter="url(#grain)">`+G(38,10,1,-4,F(box(-16,-26,30,56),'#eaa07c')+P('M-6 -26C2 -4 34 10 38 22C36 34 14 34 -6 32Z','#e58a66',{w:4})+dot(16,27,5,'#3a1510',3))+'</g>'}
+function dumbLaggy(){const sk='#a9714b',d='M0 -104C50 -104 70 -70 66 -16C62 40 40 88 0 88C-40 88 -62 40 -66 -16C-70 -70 -50 -104 0 -104Z';let s='';
+ s+=F('M-96 -74L-60 -96L-66 60L-100 40Z','#b9b0d2')+F('M62 -84L104 -70L96 22L60 30Z','#9d92bd');
+ s+=skull(sk,d);
+ // cap: one flat colour, clearly from a shop page
+ s+=G(0,-78,1,-5,F(box(-84,-58,172,64),'#fff')+P('M-78 0C-80 -58 -34 -56 2 -56C44 -56 82 -52 78 0Q0 -22 -78 0Z','#6d3cc0')+l('M0 -56C-6 -36 -6 -24 -4 -12M-44 -48C-54 -30 -56 -20 -56 -8M46 -48C56 -30 58 -18 58 -6',2.5,'#3f1f80')+P('M-76 -4L-124 14Q-108 26 -64 12Z','#4c2590'));
+ s+=l('M-44 -34L-10 -22M10 -24L48 -40',8,'#2a1810');
+ s+=G(-30,-8,1,-5,F(box(-26,-18,52,36),'#c48a60')+photoEye(0,0,16,'#5a3418',7,'#c48a60'))+photoEye(30,-6,12,'#5a3418',7,sk);
+ s+=G(2,8,1.25,3,photoNose(sk));
+ s+=G(4,62,1,5,F(box(-40,-14,80,34),'#8a5636')+teeth(-32,-7,64,22,7));
+ // headset, with the shop's white background still on
+ s+=G(-70,4,1,0,F(box(-24,-38,42,78),'#fff')+P(el(-2,0,18,32),'#e8c832')+dot(-2,0,9,'#2a2430',17))+G(72,4,1,4,F(box(-16,-32,34,64),'#fff')+P(el(2,0,14,27),'#e8c832'));
+ s+=l('M-74 34C-74 74 -46 78 -26 72',6,'#2a2430')+dot(-22,71,9,'#2a2430');
+ s+=`<text x="-60" y="-112" font-family="sans-serif" font-size="13" fill="#555">headset_FINAL2.jpg</text>`;
+ return `<g filter="url(#grain)">${s}</g>`}
+const HEADS={florida:[dumbFlorida,300,176,1.12,3],floridarun:[dumbSide,312,170,1.16,-5],laggy:[dumbLaggy,299,134,1.16,-4]};
+async function silly(k,old,entry,rest){ // old sheet with the head swapped for a new one underneath
+ const [fn,x,y,sc,rot]=HEADS[k],SZ=520,im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${SZ}" height="${SZ}" viewBox="${x-SZ/2} ${y-SZ/2} ${SZ} ${SZ}"><defs>${SD}</defs>${G(x,y,sc,rot,fn())}</svg>`);await im.decode();
+ const mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),c=mk(SZ,SZ),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+ // saved as a bad JPEG, then cut out with a shaky mouse: stair steps, no smoothing
+ const j=mk(SZ/2,SZ/2),q=j.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,SZ,SZ);q.drawImage(c,0,0,SZ/2,SZ/2);const t=new Image();t.src=j.toDataURL('image/jpeg',k=='laggy'?.16:.34);await t.decode();
+ const N=3,a=g.getImageData(0,0,SZ,SZ).data,m=mk(SZ,SZ),mg=m.getContext('2d');mg.drawImage(t,0,0,SZ,SZ);const out=mg.getImageData(0,0,SZ,SZ);let x0=SZ,y0=SZ,x1=0,y1=0;
+ for(let Y=0;Y<SZ;Y++)for(let X=0;X<SZ;X++){const sx=Math.min(SZ-1,(X/N|0)*N+1),sy=Math.min(SZ-1,(Y/N|0)*N+1),on=a[(sy*SZ+sx)*4+3]>120;out.data[(Y*SZ+X)*4+3]=on?255:0;if(on){x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}}
+ mg.putImageData(out,0,0);const w=x1-x0+1,h=y1-y0+1,o=new Image();o.src=old;await o.decode();const S=mk(Math.max(o.width,w+4),o.height+h+4),s=S.getContext('2d');s.drawImage(o,0,0);s.clearRect(entry[4],entry[5],entry[6],entry[7]);s.drawImage(m,x0,y0,w,h,2,o.height+2,w,h);
+ return {png:S.toDataURL('image/png'),entry:[entry[0],entry[1],entry[2],entry[3],2,o.height+2,w,h,x-SZ/2+x0,y-SZ/2+y0]}}
+</script>
