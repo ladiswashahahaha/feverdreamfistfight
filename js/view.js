@@ -11,6 +11,10 @@ export function portrait(id,w,h,{zoom=1,dy=0,face=1,pose}={}){const key=[id,w,h,
 const FACE={microwave:[1.75,185],alien:[2.4,425],gotham:[2.2,370],chair:[2.4,425],laggy:[2.5,440],florida:[2.4,415],cop:[2.4,450]};
 export const headshot=(id,s,face=1)=>portrait(id,s,s,{zoom:FACE[id][0],dy:FACE[id][1]/310*s*.98-s*.03,face});
 
+// a very small picture of a room with a webcam in it
+function room(){const c=document.createElement('canvas');c.width=60;c.height=56;const g=c.getContext('2d'),r=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};r(0,0,60,56,'#b9b0d2');r(0,0,60,9,'#d9d4e6');r(24,3,13,3,'#fffdf0');r(4,17,13,17,'#5a4a86');r(6,19,9,5,'#ff8a5c');r(6,25,9,7,'#ffd84a');r(42,14,14,34,'#e9e4f2');r(44,17,10,10,'#8f88a6');r(53,31,2,2,'#ffd84a');r(0,46,60,10,'#6f6296');r(3,40,20,8,'#3f9a8a');
+ for(let i=0;i<300;i++){g.fillStyle=i%2?'rgba(255,255,255,.13)':'rgba(40,20,70,.13)';g.fillRect((i*37%30)*2,(i*53%28)*2,2+i%3*2,2)}return c}
+
 export class View{
  constructor(canvas){this.sharp=1;this.slow=0;this.c=canvas;this.g=canvas.getContext('2d');this.dolls=new Map();this.reset()}
  reset(){this.cam=0;this.camY=0;this.zoom=1;this.shake=0;this.fx=[];this.dolls.clear();this.t=0;this.pops=[];this.combo=[null,null];this.super=null;this.note=null;this.bars=[[],[]];this.white=0;this.mitt=[];this.lagf=new Map();this.smooth=[false,false]}
@@ -97,16 +101,27 @@ export class View{
   if(d.mittens)this.companion(g,F,f);
   if(m&&m.ride&&f.t>5&&f.t<34)drawSprite(g,m.ride,X,this.sy(y+48),.86*this.zoom,0,f.face);
   if(m&&m.siren&&f.t>10)for(const q of [0,1]){g.save();g.globalCompositeOperation='screen';g.globalAlpha=.55;g.fillStyle=(F.t>>3)&1^q?'#ff2040':'#2060ff';g.beginPath();g.ellipse(X+(q?110:-110),Y-240*k,230,150,0,0,TAU);g.fill();g.restore()}
-  if(glitch&&glitch.cut){const c=document.createElement?this.buf||(this.buf=Object.assign(document.createElement('canvas'),{width:900,height:760})):0,b=c.getContext('2d');b.clearRect(0,0,900,760);D.blit(b,450,640,f.face,k,{shadow:false});
-   g.save();g.globalAlpha=.25;g.drawImage(c,X-450-40*f.face,Y-640);g.restore();
-   let yy=0;const n=glitch.cut.length;glitch.cut.forEach(([r,dx],i)=>{const hh=i==n-1?760-yy:70+r*170;g.drawImage(c,0,yy,900,hh,X-450+dx,Y-640+yy,900,hh);yy+=hh});
-   for(let i=0;i<5;i++){g.fillStyle=['#3dfcff','#ff4fd8','#22a98a','#7a3fd1','#ff7a2f'][i];const r=glitch.cut[i%n][0];g.fillRect(X+(r-.5)*190+i*9-20,Y-40-r*290+i*17,18+r*34,13)}
-  }else{
+  if(glitch&&glitch.cut)this.badCall(g,D,f,X,Y,k,glitch);
+  else{
    if(glitch){g.save();g.globalAlpha=.3;for(const i of [12,24]){const o=f.trail[Math.max(0,f.trail.length-i)];if(o)D.blit(g,this.sx(o[0]),this.sy(o[1]),f.face,k,{shadow:false})}g.restore()}
    if(f.state=='dash'||m&&(m.go?.[0]?.[1]>12||m.dive||m.shuttle)&&f.t>(m.start||0)-2){g.save();g.globalAlpha=.22;for(const i of [4,8]){const o=f.trail[Math.max(0,f.trail.length-i)];if(o)D.blit(g,this.sx(o[0]),this.sy(o[1]),f.face,k,{shadow:false})}g.restore()}
    D.blit(g,X,Y,f.face,k);
   }
   if(frozen){if(f.owe)this.spinner(g,X,this.sy(f.y+d.h+40),24);else{g.font=small(26);g.fillStyle='#fff';g.textAlign='center';g.fillText('...',X,this.sy(f.y+d.h+20))}}
+ }
+ // Laggy Guy as his opponent sees him: a video call that is falling apart
+ badCall(g,D,f,X,Y,k,G){
+  const N=7,W=900,H=760,mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),B=this.call||(this.call={tiny:mk(Math.ceil(W/N),Math.ceil(H/N)),room:room()});
+  const b=B.tiny.getContext('2d');b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,W,H);b.scale(1/N,1/N);D.blit(b,450,640,f.face,k,{shadow:false});
+  g.save();g.imageSmoothingEnabled=false;const z=this.zoom,cut=G.cut,n=cut.length;
+  // his bedroom comes along, in strips that do not agree with each other
+  const rw=300*z,rh=350*z;for(let i=0;i<7;i++){const [r,dx]=cut[i%n],o=dx*(i%2?.9:-.5);g.globalAlpha=.62+r*.3;g.drawImage(B.room,0,i*8,60,8,X-rw/2+o,Y-rh+i*rh/7,rw,rh/7+1)}
+  g.globalAlpha=.3;g.drawImage(B.tiny,X-450-46*f.face,Y-640,W,H);g.globalAlpha=1;
+  let y=0;cut.forEach(([r,dx],i)=>{const h=i==n-1?H-y:Math.round((70+r*170)/N)*N;g.drawImage(B.tiny,0,y/N,W/N,h/N,X-450+dx,Y-640+y,W,h);y+=h});
+  // blocks of old picture, smeared sideways
+  for(let i=0;i<9;i++){const r=cut[i%n][0],q=(r*7.3+i*.37)%1,sx=450-90+q*150,sy=640-300+((r*3.1+i*.21)%1)*270;g.drawImage(B.tiny,sx/N,sy/N,3,4,X-450+sx-30+(q-.5)*110,Y-640+sy,50+q*120,28)}
+  for(let i=0;i<4;i++){const r=cut[i%n][0];g.fillStyle=['#3dfcff','#ff4fd8','#22a98a','#7a3fd1'][i];g.fillRect(X+(r-.5)*230+i*9-20,Y-50-r*280+i*21,21+r*28,14)}
+  g.restore();
  }
  companion(g,F,f){
   const out=F.shots.some(p=>p.by==f&&p.spr=='mittens'||p.kind=='bigmittens'&&p.by==f);let m=this.mitt[f.side];if(!m)m=this.mitt[f.side]={x:f.x,on:1};

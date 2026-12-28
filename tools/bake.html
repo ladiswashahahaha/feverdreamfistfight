@@ -9,5 +9,7 @@ async function bake(k){const ps=[];for(const p of RIGS[k])ps.push({...p,r:await 
  // squash it through a bad JPEG at two thirds size, then put the clean edges back
  const s=document.createElement('canvas');s.width=Math.round(wide*.72);s.height=Math.round(H*.72);const sg=s.getContext('2d');sg.fillStyle='#8a7f95';sg.fillRect(0,0,s.width,s.height);sg.imageSmoothingQuality='high';sg.drawImage(c,0,0,s.width,s.height);const j=new Image();j.src=s.toDataURL('image/jpeg',.5);await j.decode();
  g.globalCompositeOperation='source-atop';g.globalAlpha=.8;g.drawImage(j,0,0,wide,H);
+ // Laggy Guy only exists as a bad video call
+ if(k=='laggy'){const n=5,t=document.createElement('canvas');t.width=Math.ceil(wide/n);t.height=Math.ceil(H/n);const q=t.getContext('2d');q.imageSmoothingQuality='high';q.fillStyle='#8a7f95';q.fillRect(0,0,t.width,t.height);q.drawImage(c,0,0,wide/n,H/n);const v=new Image();v.src=t.toDataURL('image/jpeg',.45);await v.decode();g.globalAlpha=.88;g.imageSmoothingEnabled=false;g.drawImage(v,0,0,t.width*n,t.height*n)}
  return {png:c.toDataURL('image/png'),parts:ps.map(p=>[p.n,p.p,...p.at,p.ax,p.ay,p.r.w,p.r.h,p.r.x+X0,p.r.y+Y0])}}
 </script>

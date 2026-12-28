@@ -16,6 +16,8 @@ It is plain JavaScript with no build step. To run it yourself, start any web ser
 | `js/poses.js`, `js/puppet.js` | How the paper dolls stand and move. |
 | `js/view.js` | Draws the fight, the bars and the effects. |
 | `js/audio.js`, `js/input.js`, `js/main.js` | Sound and music, buttons, menus. |
+| `pictures/` | Every fighter as a whole picture. |
+| `art/` | The pictures the game uses, cut into moving parts. |
 | `tools/` | The drawings. `tools/bake.cjs` turns them into the pictures in `art/`. |
 
 `npm test` checks that every move works, every fighter can do the basic combo, and bots can finish fights.
