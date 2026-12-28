@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf8><div id=r></div><script src=cat.js></script><script src=draw.js></script><script src=rigs.js></script><script src=stage.js></script><script>
+const X0=-300,Y0=-200,SZ=1200;
+async function raster(svg){const im=new Image();im.src='data:image/svg+xml;charset=utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${SZ}" height="${SZ}" viewBox="${X0} ${Y0} ${SZ} ${SZ}"><defs>${DEFS}</defs>${svg}</svg>`);await im.decode();const c=document.createElement('canvas');c.width=c.height=SZ;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+ const d=g.getImageData(0,0,SZ,SZ).data;let a=SZ,b=SZ,e=0,f=0;for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++)if(d[(y*SZ+x)*4+3]>10){if(x<a)a=x;if(x>e)e=x;if(y<b)b=y;if(y>f)f=y}
+ return {c,x:a,y:b,w:e-a+1,h:f-b+1}}
+async function bake(k){const ps=[];for(const p of RIGS[k])ps.push({...p,r:await raster(p.svg)});
+ const W=1024;let x=2,y=2,rh=0;const order=[...ps].sort((a,b)=>b.r.h-a.r.h);for(const p of order){if(x+p.r.w+2>W){x=2;y+=rh+4;rh=0}p.ax=x;p.ay=y;x+=p.r.w+4;rh=Math.max(rh,p.r.h)}
+ const wide=Math.max(...ps.map(p=>p.ax+p.r.w))+2,H=y+rh+2;const c=document.createElement('canvas');c.width=wide;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});for(const p of ps)g.drawImage(p.r.c,p.r.x,p.r.y,p.r.w,p.r.h,p.ax,p.ay,p.r.w,p.r.h);
+ // squash it through a bad JPEG at two thirds size, then put the clean edges back
+ const s=document.createElement('canvas');s.width=Math.round(wide*.72);s.height=Math.round(H*.72);const sg=s.getContext('2d');sg.fillStyle='#8a7f95';sg.fillRect(0,0,s.width,s.height);sg.imageSmoothingQuality='high';sg.drawImage(c,0,0,s.width,s.height);const j=new Image();j.src=s.toDataURL('image/jpeg',.5);await j.decode();
+ g.globalCompositeOperation='source-atop';g.globalAlpha=.8;g.drawImage(j,0,0,wide,H);
+ return {png:c.toDataURL('image/png'),parts:ps.map(p=>[p.n,p.p,...p.at,p.ax,p.ay,p.r.w,p.r.h,p.r.x+X0,p.r.y+Y0])}}
+</script>

@@ -1,0 +1,71 @@
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.ttf);font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-condensed-700.ttf);font-display:block}
+:root{--ink:#160f1f;--sun:#ffe14d;--pink:#ff5fa8;--ice:#3dfcff;--paper:#fffdf6;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--paper);overflow:hidden;font:700 calc(var(--u)*1.75)/1.25 "Barlow Condensed",sans-serif;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100%}
+#ui{position:fixed;inset:0;display:grid;place-items:center}
+#ui:empty{display:none}
+.loading{font:calc(var(--u)*2.4) "Bowlby One"}
+.screen{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*56.25);overflow:hidden}
+.screen.dim{background:rgba(22,15,31,.84)}
+h1,h2,.big{font-family:"Bowlby One",sans-serif;font-weight:400;line-height:.95}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+/* title */
+.title{background:var(--ink)}
+.logo{position:absolute;left:5%;top:6%;transform:rotate(-5deg) skewX(-8deg);font-size:calc(var(--u)*6.9);line-height:.94}
+.logo span{display:block;text-shadow:calc(var(--u)*.42) calc(var(--u)*.42) 0 #c2356f}
+.logo span:nth-child(1),.logo span:nth-child(4){color:var(--sun)}.logo span:nth-child(2){color:var(--pink);text-shadow:calc(var(--u)*.42) calc(var(--u)*.42) 0 #14776f}.logo span:nth-child(3){color:var(--ice);font-size:1.22em}
+.parade{position:absolute;inset:0 0 0 46%;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);background:repeating-conic-gradient(from 0deg at 50% 60%,#ff7a2f 0 9deg,#ffb347 9deg 18deg)}
+.parade canvas{position:absolute;bottom:3%;left:7%;height:88%;width:auto}
+.menu{position:absolute;left:5%;bottom:5%;display:flex;flex-direction:column;gap:calc(var(--u)*.3)}
+.opt{display:block;padding:calc(var(--u)*.3) calc(var(--u)*1.6);font:calc(var(--u)*2.05)/1.2 "Bowlby One";clip-path:polygon(calc(var(--u)*1) 0,100% 0,calc(100% - var(--u)*1) 100%,0 100%);width:max-content}
+.opt.on{background:var(--sun);color:var(--ink);transform:translateX(calc(var(--u)*1))}
+.opt:focus-visible{outline:none}
+.opt small{font:700 .72em "Barlow Condensed";margin-left:.6em;opacity:.85}
+.hint{position:absolute;right:3%;bottom:2.2%;font-size:calc(var(--u)*1.6);background:var(--ink);padding:.15em .7em}
+/* pick your team */
+.pick{background:var(--ink)}
+.pick h2{position:absolute;left:3%;top:3.2%;font-size:calc(var(--u)*3.4)}
+.cards{position:absolute;left:3%;right:3%;top:13%;height:47%;display:grid;grid-template-columns:repeat(8,1fr);gap:calc(var(--u)*.7)}
+.card{position:relative;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 55%,var(--a) 0 9deg,var(--b) 9deg 18deg);transform:skewX(-4deg);padding:0}
+.card canvas{position:absolute;left:50%;bottom:15%;width:178%;transform:translateX(-50%) skewX(4deg)}
+.card b{position:absolute;left:0;right:0;bottom:0;background:var(--ink);font:calc(var(--u)*1.25)/1.1 "Bowlby One";padding:.55em .3em .3em;text-align:center;min-height:3.1em;display:grid;place-items:center}
+.card.taken canvas{filter:grayscale(1) brightness(.6)}
+.card i{position:absolute;top:0;font:calc(var(--u)*1.5) "Bowlby One";padding:.15em .5em;color:var(--ink);z-index:2}
+.card i.p0{left:0;background:var(--sun)}.card i.p1{right:0;background:var(--ice)}
+.card.at0{outline:calc(var(--u)*.55) solid var(--sun)}.card.at1{outline:calc(var(--u)*.55) solid var(--ice)}.card.at0.at1{outline-color:var(--pink)}
+.team{position:absolute;bottom:4%;width:45.5%;height:33%}
+.team.t0{left:3%}.team.t1{right:3%}
+.slots{display:flex;gap:calc(var(--u)*.6)}
+.slot{width:calc(var(--u)*8);height:calc(var(--u)*8);background:#2b2038;overflow:hidden;position:relative;transform:skewX(-4deg)}
+.slot canvas{width:100%;height:100%}
+.team.t1 .slots{justify-content:flex-end}
+.about{margin-top:calc(var(--u)*.7)}
+.about strong{font:calc(var(--u)*2)/1.1 "Bowlby One";display:block}
+.team.t1 .about{text-align:right}
+.team.t0 strong{color:var(--sun)}.team.t1 strong{color:var(--ice)}
+/* lists, pause, end */
+.sheet{position:absolute;inset:6% 6% 6%;display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.sheet h2{font-size:calc(var(--u)*4.6);color:var(--sun);transform:skewX(-8deg)}
+.sheet .opt{font-size:calc(var(--u)*2.2)}
+.row{display:flex;gap:calc(var(--u)*3)}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.moves h3{font:calc(var(--u)*1.9)/1 "Bowlby One";margin-bottom:.5em}
+.moves p{margin-bottom:.45em;line-height:1.15}
+kbd{font:700 .92em "Barlow Condensed";background:var(--paper);color:var(--ink);padding:.02em .42em;margin-right:.15em;white-space:nowrap}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.7) calc(var(--u)*4);font-size:calc(var(--u)*1.8)}
+.how em{font-style:normal;color:var(--sun)}
+.end{background:rgba(22,15,31,.72)}
+.end .who{position:absolute;left:4%;bottom:0;height:84%}
+.end .who canvas{position:absolute;bottom:0;height:100%}
+.end .said{position:absolute;right:5%;top:12%;width:42%;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.end h2{font-size:calc(var(--u)*5.6);color:var(--sun);transform:skewX(-8deg)}
+.end q{font:calc(var(--u)*2.5)/1.15 "Bowlby One";quotes:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* alone on the select screen there is room to go bigger */
+.team.alone{width:94%;display:flex;gap:calc(var(--u)*3);align-items:center}
+.team.alone .slot{width:calc(var(--u)*13);height:calc(var(--u)*13)}
+.team.alone .about{font-size:calc(var(--u)*2)}.team.alone strong{font-size:calc(var(--u)*3)}
+.crew{position:absolute;right:0;bottom:0;width:60%;height:78%}
+.crew canvas{position:absolute;bottom:0;height:100%}
